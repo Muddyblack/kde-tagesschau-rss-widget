@@ -1,9 +1,9 @@
 import QtQuick
+import "FeedPool.js" as FeedPool
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.plasma5support as P5Support
 
 PlasmoidItem {
     id: root
@@ -97,7 +97,7 @@ PlasmoidItem {
     // Returns true if the key was new (and records it), false if already notified
     function claimNotification(key) {
         var list = loadNotified();
-        if (list.indexOf(key) >= 0)
+        if (FeedPool.claimed(key) || list.indexOf(key) >= 0)
             return false;
         list.push(key);
         if (list.length > 300)
@@ -131,13 +131,8 @@ PlasmoidItem {
         }
     }
 
-    P5Support.DataSource {
+    PlasmaCommandSource {
         id: notificationSource
-        engine: "executable"
-        connectedSources: []
-        onNewData: function (src, data) {
-            disconnectSource(src);
-        }
     }
 
     function sendDesktopNotification(title) {
@@ -178,12 +173,99 @@ PlasmoidItem {
         }
     }
 
+    property bool ready: false
+    property string subscription: ""
+    property var feedOwner: null
+    property var requests: []
+    property var prices: []
+    readonly property bool popupVisible: root.expanded || Plasmoid.location === 0
+    readonly property string feedKey: {
+        if (!ready)
+            return "";
+        const feed = getActiveFeed();
+        if (feed.type === "finance" && !popupVisible)
+            return "";
+        return JSON.stringify([feed.type, feed.url, feed.symbols]);
+    }
+
+    Component.onCompleted: ready = true
+    Component.onDestruction: FeedPool.unsubscribe(root)
+    onFeedKeyChanged: {
+        root.newsStories = [];
+        root.prices = [];
+        root.hasEilmeldung = false;
+        root.latestEilmeldungTitle = "";
+        root.errorMsg = "";
+        newsModel.clear();
+        financeModel.clear();
+        FeedPool.subscribe(root, feedKey);
+    }
+    onPopupVisibleChanged: {
+        if (!ready)
+            return;
+        if (popupVisible)
+            root.updateFilteredStories();
+        else {
+            newsModel.clear();
+            financeModel.clear();
+        }
+    }
+
+    function cancelRequests() {
+        for (const xhr of root.requests) {
+            xhr.onreadystatechange = function () {};
+            xhr.abort();
+        }
+        root.requests = [];
+        root.isLoading = false;
+    }
+
+    function copyFeed(owner) {
+        root.isLoading = owner.isLoading;
+        root.errorMsg = owner.errorMsg;
+        root.hasEilmeldung = owner.hasEilmeldung;
+        root.latestEilmeldungTitle = owner.latestEilmeldungTitle;
+        if (owner.newsStories !== root.newsStories) {
+            root.newsStories = owner.newsStories;
+            root.updateFilteredStories();
+        }
+        if (root.popupVisible && owner.prices !== root.prices)
+            root.showPrices(owner.prices);
+        const time = owner.feedLastUpdates[owner.currentFeedIndex];
+        if (time)
+            root.markUpdated(time);
+    }
+
+    function markUpdated(time) {
+        const times = Object.assign({}, root.feedLastUpdates);
+        times[root.currentFeedIndex] = time;
+        root.feedLastUpdates = times;
+    }
+
+    function showPrices(assets) {
+        root.prices = assets;
+        financeModel.clear();
+        for (const asset of assets)
+            financeModel.append(asset);
+    }
+
+    function finishRefresh() {
+        root.requests = [];
+        root.isLoading = false;
+        FeedPool.publish(root);
+    }
+
     function fetchNews() {
+        if (!root.feedOwner)
+            return;
+        if (root.feedOwner !== root)
+            return root.feedOwner.fetchNews();
         if (root.isLoading)
             return;
         var feed = getActiveFeed();
         root.isLoading = true;
         root.errorMsg = "";
+        FeedPool.publish(root);
 
         if (feed.type === "finance") {
             fetchFinanceData();
@@ -195,7 +277,6 @@ PlasmoidItem {
         xhr.onreadystatechange = function () {
             if (xhr.readyState !== XMLHttpRequest.DONE)
                 return;
-            root.isLoading = false;
             if (xhr.status === 200) {
                 try {
                     if (feed.type === "json-tagesschau") {
@@ -210,7 +291,9 @@ PlasmoidItem {
             } else {
                 root.errorMsg = i18n("Error: ") + xhr.status;
             }
+            root.finishRefresh();
         };
+        root.requests.push(xhr);
         xhr.send();
     }
 
@@ -270,8 +353,8 @@ PlasmoidItem {
         }
 
         if (assets.length === 0) {
-            root.isLoading = false;
-            financeModel.clear();
+            root.showPrices([]);
+            root.finishRefresh();
             return;
         }
 
@@ -280,14 +363,9 @@ PlasmoidItem {
         function finishAsset() {
             completedCount++;
             if (completedCount === assets.length) {
-                root.isLoading = false;
-                financeModel.clear();
-                for (var k = 0; k < assets.length; k++) {
-                    financeModel.append(assets[k]);
-                }
-                var u1 = root.feedLastUpdates;
-                u1[root.currentFeedIndex] = Qt.formatTime(new Date(), "hh:mm");
-                root.feedLastUpdates = u1;
+                root.showPrices(assets);
+                root.markUpdated(Qt.formatTime(new Date(), "hh:mm"));
+                root.finishRefresh();
             }
         }
 
@@ -314,6 +392,7 @@ PlasmoidItem {
                     }
                     fetchYahooAsset(index);
                 };
+                root.requests.push(xhrBinance);
                 xhrBinance.send();
             } else {
                 fetchYahooAsset(index);
@@ -356,6 +435,7 @@ PlasmoidItem {
                 }
                 finishAsset();
             };
+            root.requests.push(xhr);
             xhr.send();
         }
 
@@ -420,9 +500,7 @@ PlasmoidItem {
         root.hasEilmeldung = foundEilmeldung;
         root.latestEilmeldungTitle = topEilmeldungTitle;
         root.newsStories = processed;
-        var u2 = root.feedLastUpdates;
-        u2[root.currentFeedIndex] = Qt.formatTime(new Date(), "hh:mm");
-        root.feedLastUpdates = u2;
+        root.markUpdated(Qt.formatTime(new Date(), "hh:mm"));
         root.updateFilteredStories();
     }
 
@@ -504,9 +582,7 @@ PlasmoidItem {
         root.hasEilmeldung = foundEilmeldung;
         root.latestEilmeldungTitle = topEilmeldungTitle;
         root.newsStories = processed;
-        var u3 = root.feedLastUpdates;
-        u3[root.currentFeedIndex] = Qt.formatTime(new Date(), "hh:mm");
-        root.feedLastUpdates = u3;
+        root.markUpdated(Qt.formatTime(new Date(), "hh:mm"));
         root.updateFilteredStories();
     }
 
@@ -517,6 +593,8 @@ PlasmoidItem {
     }
 
     function updateFilteredStories() {
+        if (!root.popupVisible)
+            return;
         newsModel.clear();
         var feed = getActiveFeed();
         for (var i = 0; i < root.newsStories.length; i++) {
@@ -588,20 +666,10 @@ PlasmoidItem {
 
     Timer {
         interval: 300000
-        running: true
+        running: root.feedOwner === root
         repeat: true
         triggeredOnStart: true
         onTriggered: root.fetchNews()
-    }
-
-    Connections {
-        target: plasmoid.configuration
-        function onFeedsJsonChanged() {
-            root.fetchNews();
-        }
-        function onCurrentFeedIndexChanged() {
-            root.fetchNews();
-        }
     }
 
     preferredRepresentation: Plasmoid.location === 0 ? fullRepresentation : compactRepresentation
