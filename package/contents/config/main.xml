@@ -10,6 +10,9 @@
         <entry name="currentFeedIndex" type="Int">
             <default>0</default>
         </entry>
+        <entry name="panelSymbol" type="String">
+            <default></default>
+        </entry>
         <entry name="notifiedAlertsJson" type="String">
             <default>[]</default>
         </entry>

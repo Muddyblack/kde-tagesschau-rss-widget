@@ -10,6 +10,8 @@ KCM.SimpleKCM {
 
     property string cfg_feedsJson: ""
     property int cfg_currentFeedIndex: 0
+    property string cfg_panelSymbol: ""
+    property var cfg_panelSymbolDefault
     property var cfg_feedsJsonDefault
     property var cfg_currentFeedIndexDefault
 
@@ -97,20 +99,8 @@ KCM.SimpleKCM {
 
                         Rectangle {
                             radius: 4
-                            color: {
-                                if (model.type === "finance")
-                                    return "#1a4a1a";
-                                if (model.type === "json-tagesschau")
-                                    return "#00305e";
-                                return "#3a2a00";
-                            }
-                            border.color: {
-                                if (model.type === "finance")
-                                    return "#44aa44";
-                                if (model.type === "json-tagesschau")
-                                    return "#005ca9";
-                                return "#cc9900";
-                            }
+                            color: Qt.alpha(Kirigami.Theme.textColor, 0.08)
+                            border.color: Qt.alpha(Kirigami.Theme.textColor, 0.2)
                             border.width: 1
                             implicitWidth: typeTag.implicitWidth + 10
                             implicitHeight: typeTag.implicitHeight + 6
@@ -125,7 +115,7 @@ KCM.SimpleKCM {
                                         return i18n("Tagesschau");
                                     return i18n("RSS");
                                 }
-                                font.pixelSize: 10
+                                font.pointSize: Kirigami.Theme.smallFont.pointSize
                                 font.bold: true
                                 color: Kirigami.Theme.textColor
                             }
@@ -138,8 +128,8 @@ KCM.SimpleKCM {
                                 if (model.type === "json-tagesschau")
                                     return Qt.resolvedUrl("../icons/tagesschau-monochrome.svg");
                                 if (model.type === "finance")
-                                    return "view-financial-list";
-                                return "feed-subscribe";
+                                    return "office-chart-line";
+                                return "news-subscribe";
                             }
                             implicitWidth: 16
                             implicitHeight: 16
@@ -157,20 +147,36 @@ KCM.SimpleKCM {
 
                         QQC.Label {
                             text: model.type === "finance" ? model.symbols : model.url
-                            opacity: 0.55
-                            font.pixelSize: 10
+                            opacity: 0.75
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             color: Kirigami.Theme.textColor
                         }
 
                         QQC.ToolButton {
+                            icon.name: "go-up"
+                            text: i18n("Move up")
+                            display: QQC.AbstractButton.IconOnly
+                            enabled: index > 0
+                            onClicked: {
+                                root.editingIndex = -1;
+                                feedModel.move(index, index - 1, 1);
+                                saveFeeds();
+                            }
+                        }
+
+                        QQC.ToolButton {
                             icon.name: "document-edit"
+                            text: i18n("Edit")
+                            display: QQC.AbstractButton.IconOnly
                             onClicked: root.editingIndex = index
                         }
 
                         QQC.ToolButton {
                             icon.name: "edit-delete-remove"
+                            text: i18n("Remove")
+                            display: QQC.AbstractButton.IconOnly
                             enabled: feedModel.count > 1
                             onClicked: {
                                 if (root.editingIndex === index)
@@ -247,8 +253,8 @@ KCM.SimpleKCM {
                         QQC.Label {
                             visible: editTypeBar.currentIndex === 0
                             text: i18n("Any news site with an RSS feed works — BBC, NTV, Reuters, Spiegel, ...")
-                            font.pixelSize: 10
-                            opacity: 0.6
+                            font.pointSize: Kirigami.Theme.smallFont.pointSize
+                            opacity: 0.75
                             color: Kirigami.Theme.textColor
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
@@ -331,21 +337,21 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Type:")
             Layout.fillWidth: true
             QQC.TabButton {
-                text: "RSS  (BBC, NTV, ...)"
+                text: i18n("RSS  (BBC, NTV, ...)")
             }
             QQC.TabButton {
-                text: "Tagesschau JSON"
+                text: i18n("Tagesschau JSON")
             }
             QQC.TabButton {
-                text: "Finanz-Ticker"
+                text: i18n("Finance ticker")
             }
         }
 
         QQC.Label {
             visible: newTypeBar.currentIndex === 0
-            text: "Any news site with an RSS feed works — BBC, NTV, Spiegel, Reuters, ..."
-            font.pixelSize: 10
-            opacity: 0.6
+            text: i18n("Any news site with an RSS feed works — BBC, NTV, Reuters, Spiegel, ...")
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+            opacity: 0.75
             color: Kirigami.Theme.textColor
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
@@ -378,6 +384,21 @@ KCM.SimpleKCM {
                 newIcon.text = "";
                 newTypeBar.currentIndex = 0;
             }
+        }
+
+        // ── Panel ────────────────────────────────────────────────────────
+        Kirigami.Separator {
+            Layout.fillWidth: true
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Panel")
+        }
+
+        QQC.TextField {
+            Kirigami.FormData.label: i18n("Show price of:")
+            placeholderText: i18n("Symbol, e.g. ^GDAXI or BTC-USD. Empty for none.")
+            Layout.fillWidth: true
+            text: root.cfg_panelSymbol
+            onTextEdited: root.cfg_panelSymbol = text.trim()
         }
 
         // ── Reset ────────────────────────────────────────────────────────

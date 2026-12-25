@@ -1,4 +1,4 @@
-.PHONY: help view view-h install pack
+.PHONY: help view view-h install pack translations
 .DEFAULT_GOAL := help
 
 help: ## list targets
@@ -32,6 +32,14 @@ pack: ## build .plasmoid archive
 	  (cd package && zip -r "$$out" . -x '*.swp' '*~'); \
 	  echo "wrote $$out"; \
 	fi
+
+translations: ## compile po/*.po into the package (needs gettext)
+	@id=$$(grep -oE '"Id":[[:space:]]*"[^"]+"' package/metadata.json | sed -E 's/.*"([^"]+)"$$/\1/'); \
+	for po in po/*.po; do \
+	  dir="package/contents/locale/$$(basename "$$po" .po)/LC_MESSAGES"; \
+	  mkdir -p "$$dir"; \
+	  msgfmt --check -o "$$dir/plasma_applet_$$id.mo" "$$po" || exit 1; \
+	done
 
 tag: ## open a release PR (bump version); merging it tags + publishes
 	@./tag.sh

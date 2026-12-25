@@ -22,13 +22,13 @@
 </p>
 
 <p align="center">
-  <img src="./readme/panel.svg" alt="Panel view" width="180" valign="middle"/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./readme/demo.svg" alt="Popup view" width="320" valign="middle"/>
+  <img src="./readme/news.png" alt="News view with the top story and headlines" width="270"/>
+  <img src="./readme/article.png" alt="Article opened inside the widget" width="270"/>
+  <img src="./readme/markets.png" alt="Markets view with a price chart and watchlist" width="270"/>
 </p>
 
 <p align="center">
-  <img src="./readme/image.png" alt="Widget screenshot" width="520"/>
+  <img src="./readme/wide.png" alt="Wide layout with list and detail side by side" width="810"/>
 </p>
 
 A KDE Plasma 6 panel widget for following German news (*Eilmeldungen*), custom RSS feeds, and live stock/crypto prices.
@@ -39,14 +39,27 @@ A KDE Plasma 6 panel widget for following German news (*Eilmeldungen*), custom R
 
 ## What it does
 
-- **Tagesschau feed** — pulls from the official JSON API, shows headlines, teasers, and breaking news alerts
-- **Custom RSS/Atom feeds** — add any feed URL and give it a custom icon
-- **Finance board** — live prices for DAX, Dow, NASDAQ, EUR/USD, BTC, ETH, SOL, and a few tech stocks via Yahoo Finance and Binance
-- **Breaking news** — if `breakingNews` is set in the API response, the panel icon turns red and you get a desktop notification
-- **Expandable articles** — click a card to see the summary inline without opening a browser
-- **IPO watchlist** — checks headlines against a list of companies (Anthropic, SpaceX, OpenAI, Stripe, etc.) and notifies you if something matches
-- **Category filter** — filter Tagesschau stories by section (Inland, Ausland, Wirtschaft, Sport, Wissen, Investigativ)
-- **Auto-refresh** — polls every 5 minutes, or hit the manual refresh button
+**News**
+
+- **Read inside the widget** — click a story for the full tagesschau article, no browser needed
+- **Sections and search** — Inland, Ausland, Wirtschaft, Sport, Wissen, Investigativ, or search all of tagesschau
+- **Any RSS or Atom feed** — paste an address or pick a suggested one, with your own icon if you like
+- **Breaking news** — the panel icon turns red and you get a desktop notification; click it to open the article
+- **IPO watch** — notifies you when a headline mentions a listing of Anthropic, SpaceX, OpenAI, Stripe, Klarna or Starlink
+
+**Markets**
+
+- **Charts from one day to all time** — hover to read single values, with day and 52-week range
+- **Watchlists** — search stocks, funds, indices, currencies and crypto by name and star them; right-click a row to move or remove it
+- **Movers** — today's US gainers, losers and most active stocks
+- **Price in the panel** — pin one symbol next to the widget icon
+
+**Everywhere**
+
+- German and English, following your system language
+- Follows your Plasma color scheme, light or dark, and your number format
+- Shows list and detail side by side when you make it wide, e.g. on the desktop
+- <kbd>Ctrl</kbd>+<kbd>F</kbd> searches, <kbd>F5</kbd> refreshes
 
 ---
 
@@ -56,7 +69,7 @@ A KDE Plasma 6 panel widget for following German news (*Eilmeldungen*), custom R
 |---|---|
 | KDE Plasma 6.0+ | widget host |
 | `plasma5support` | needed for the `executable` DataEngine |
-| `libnotify` / `notify-send` | desktop notifications for breaking news and IPO hits |
+| `libnotify` 0.8+ (`notify-send`) | desktop notifications for breaking news and IPO hits |
 
 ---
 
@@ -128,13 +141,13 @@ make pack
 
 ## How it works
 
-**Tagesschau feed** — queries `https://www.tagesschau.de/api2u/homepage` on each refresh. Picks out headlines, teasers, dates, images (`16x9-640`), and the `breakingNews` flag.
+**Tagesschau** — the front page comes from `https://www.tagesschau.de/api2u/homepage` every 5 minutes. Sections and search have their own endpoints and are loaded when you open them.
 
-**RSS parser** — for custom feeds, fetches the XML, strips namespaces, and pulls title, link, description, date, and any attached images.
+**RSS and Atom** — takes title, link, description, date and image from each entry. Markup is stripped.
 
-**Finance** — crypto comes from Binance (`/api/v3/ticker/24hr`), everything else from Yahoo Finance chart API. Changes are calculated against yesterday's close.
+**Markets** — everything comes from the Yahoo Finance chart API, refreshed every minute while the widget is open. A pinned panel price refreshes every 2 minutes. Changes are against the previous close. Prices can be delayed, depending on the exchange.
 
-**IPO watch** — every fetch checks titles and descriptions against the watchlist + keywords like `börsengang`, `ipo`, `going public`, `listing`. A match sends a notification.
+**IPO watch** — every refresh checks titles and teasers for a company from the list together with a word like `börsengang`, `ipo` or `going public`.
 
 ---
 
@@ -145,4 +158,6 @@ make view      # preview in planar mode
 make view-h    # preview in horizontal panel
 make install   # install test version
 make pack      # build .plasmoid archive
+make translations   # compile po/*.po after editing them
+qmltestrunner -input tests   # unit tests
 ```
