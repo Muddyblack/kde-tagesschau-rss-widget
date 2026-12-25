@@ -6,14 +6,16 @@ A KDE Plasma 6 widget for following German news (*Eilmeldungen*), custom RSS/Ato
 
 ### Features
 
-* **Tagesschau feed** — pulls from the official JSON API, shows headlines, teasers, and breaking news alerts
-* **Custom RSS/Atom feeds** — add any feed URL and give it a custom icon
-* **Finance board** — live prices for DAX, Dow, NASDAQ, EUR/USD, BTC, ETH, SOL, and a few tech stocks via Yahoo Finance and Binance
-* **Breaking news** — if a *Eilmeldung* is detected, the panel icon turns red and you get a desktop notification
-* **Expandable articles** — click a card to see the summary inline without opening a browser
-* **IPO watchlist** — checks headlines against a list of companies (Anthropic, SpaceX, OpenAI, Stripe, etc.) and notifies you on a match
-* **Category filter** — filter Tagesschau stories by section: Inland, Ausland, Wirtschaft, Sport, Wissen, Investigativ
-* **Auto-refresh** — polls every 5 minutes, or hit the refresh button manually
+* **Read inside the widget** — full tagesschau articles, sections and search, no browser needed
+* **Any RSS or Atom feed** — paste an address or pick a suggested one
+* **Breaking news** — the panel icon turns red and you get a desktop notification; click it to open the article
+* **Market charts** — from one day to all time, with day and 52-week range
+* **Watchlists** — find stocks, funds, indices, currencies and crypto by name and star them
+* **Movers** — today's US gainers, losers and most active stocks
+* **Price in the panel** — pin one symbol next to the widget icon
+* **IPO watch** — notifies you when a headline mentions a listing of Anthropic, SpaceX, OpenAI, Stripe, Klarna or Starlink
+* **German and English** — follows your system language
+* **Fits your desktop** — follows your light or dark color scheme and shows list and detail side by side when wide
 
 ---
 
@@ -35,4 +37,4 @@ kpackagetool6 -t Plasma/Applet -i package
 
 * KDE Plasma 6.0+
 * `plasma5support` (for the executable DataEngine)
-* `libnotify` / `notify-send` (for desktop notifications)
+* `libnotify` 0.8+ (`notify-send`, for desktop notifications)

@@ -1,0 +1,385 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: tagesschau-widget\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "General"
+msgstr ""
+
+msgid "Add to your widget"
+msgstr ""
+
+msgid "News feed"
+msgstr ""
+
+msgid "Watchlist"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "e.g. My portfolio"
+msgstr ""
+
+msgid "e.g. Local news"
+msgstr ""
+
+msgid "Symbols, separated by commas"
+msgstr ""
+
+msgid "RSS or Atom address"
+msgstr ""
+
+msgid "One symbol is enough to start. You can search for more by name afterwards."
+msgstr ""
+
+msgid "Add watchlist"
+msgstr ""
+
+msgid "Add feed"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Or pick one"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Open in browser"
+msgstr ""
+
+#, kde-format
+msgid "Photo: %1"
+msgstr ""
+
+#, kde-format
+msgid "Remove “%1”"
+msgstr ""
+
+msgid "Add a feed or watchlist"
+msgstr ""
+
+msgid "Find stocks, funds and crypto"
+msgstr ""
+
+msgid "Search news"
+msgstr ""
+
+#, kde-format
+msgid "Refresh (updated %1)"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Configure…"
+msgstr ""
+
+msgid "Name or symbol, e.g. Siemens or BTC"
+msgstr ""
+
+msgid "US gainers"
+msgstr ""
+
+msgid "US losers"
+msgstr ""
+
+msgid "Most active"
+msgstr ""
+
+msgid "Sort watchlist"
+msgstr ""
+
+msgid "My order"
+msgstr ""
+
+msgid "Best performers first"
+msgstr ""
+
+msgid "Add a symbol"
+msgstr ""
+
+msgid "Nothing found"
+msgstr ""
+
+msgid "Try the company name or its ticker symbol."
+msgstr ""
+
+msgid "Top stories"
+msgstr ""
+
+msgid "Domestic"
+msgstr ""
+
+msgid "International"
+msgstr ""
+
+msgid "Business"
+msgstr ""
+
+msgid "Sports"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Investigative"
+msgstr ""
+
+msgid "The feed could not be loaded."
+msgstr ""
+
+#, kde-format
+msgid "No story matches “%1”."
+msgstr ""
+
+msgid "This feed has no stories right now."
+msgstr ""
+
+#, kde-format
+msgid "Price chart, %1"
+msgstr ""
+
+#, kde-format
+msgid "Open, %1"
+msgstr ""
+
+#, kde-format
+msgid "Closed, %1"
+msgstr ""
+
+msgid "Remove from watchlist"
+msgstr ""
+
+msgid "Add to watchlist"
+msgstr ""
+
+msgid "Hide from panel"
+msgstr ""
+
+msgid "Show in panel"
+msgstr ""
+
+msgid "Open on Yahoo Finance"
+msgstr ""
+
+msgid "today"
+msgstr ""
+
+msgid "last trading day"
+msgstr ""
+
+msgid "5 days"
+msgstr ""
+
+msgid "1 month"
+msgstr ""
+
+msgid "6 months"
+msgstr ""
+
+msgid "this year"
+msgstr ""
+
+msgid "1 year"
+msgstr ""
+
+msgid "5 years"
+msgstr ""
+
+msgid "all time"
+msgstr ""
+
+msgid "The chart could not be loaded."
+msgstr ""
+
+msgid "No trades in this period yet."
+msgstr ""
+
+msgid "1D"
+msgstr ""
+
+msgid "5D"
+msgstr ""
+
+msgid "1M"
+msgstr ""
+
+msgid "6M"
+msgstr ""
+
+msgid "YTD"
+msgstr ""
+
+msgid "1Y"
+msgstr ""
+
+msgid "5Y"
+msgstr ""
+
+msgid "Max"
+msgstr ""
+
+msgid "Day range"
+msgstr ""
+
+msgid "52 weeks"
+msgstr ""
+
+msgid "In the news"
+msgstr ""
+
+msgid "Move to top"
+msgstr ""
+
+#, kde-format
+msgid "%1. Last updated %2."
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "Just now"
+msgstr ""
+
+#, kde-format
+msgid "%1 min ago"
+msgid_plural "%1 min ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgid "%1 hr ago"
+msgid_plural "%1 hrs ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgid "%1 day ago"
+msgid_plural "%1 days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Breaking"
+msgstr ""
+
+msgid "Feeds & Tickers:"
+msgstr ""
+
+msgid "Finance"
+msgstr ""
+
+msgid "Tagesschau"
+msgstr ""
+
+msgid "RSS"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Icon name or file URL (optional)"
+msgstr ""
+
+msgid "Browse..."
+msgstr ""
+
+msgid "RSS  (BBC, NTV, ...)"
+msgstr ""
+
+msgid "Tagesschau JSON"
+msgstr ""
+
+msgid "Finance ticker"
+msgstr ""
+
+msgid "Any news site with an RSS feed works — BBC, NTV, Reuters, Spiegel, ..."
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Name:"
+msgstr ""
+
+msgid "e.g. BBC News, NTV, Reuters..."
+msgstr ""
+
+msgid "Icon (optional):"
+msgstr ""
+
+msgid "Icon name or file URL"
+msgstr ""
+
+msgid "Type:"
+msgstr ""
+
+msgid "Symbols:"
+msgstr ""
+
+msgid "URL:"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Panel"
+msgstr ""
+
+msgid "Show price of:"
+msgstr ""
+
+msgid "Symbol, e.g. ^GDAXI or BTC-USD. Empty for none."
+msgstr ""
+
+msgid "Reset to defaults"
+msgstr ""
+
+msgid "Select Icon File"
+msgstr ""
+
+#, kde-format
+msgid "Breaking: %1"
+msgstr ""
+
+#, kde-format
+msgid "Updated %1"
+msgstr ""
+
+msgid "Open article"
+msgstr ""
+
+msgid "Breaking news"
+msgstr ""
+
+msgid "IPO watch"
+msgstr ""
+
+#, kde-format
+msgid "%1 new headline"
+msgid_plural "%1 new headlines"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgid "Server error %1"
+msgstr ""
+
+msgid "No connection"
+msgstr ""
+
+msgid "Unexpected answer from the server"
+msgstr ""

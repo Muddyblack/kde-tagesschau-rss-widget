@@ -32,6 +32,11 @@ ICON_DST="$(dirname "$ICON_SRC")/${TEST_ID}.svg"
 mv "$ICON_SRC" "$ICON_DST"
 sed -i "s/${ID}/${TEST_ID}/g" "$TEMP_DIR/contents/ui/main.qml"
 
+# Translations are looked up by widget ID
+for mo in "$TEMP_DIR"/contents/locale/*/LC_MESSAGES/"plasma_applet_$ID.mo"; do
+    mv "$mo" "$(dirname "$mo")/plasma_applet_$TEST_ID.mo"
+done
+
 ICON_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
 mkdir -p "$ICON_DIR"
 cp "$ICON_DST" "$ICON_DIR/$TEST_ID.svg"
